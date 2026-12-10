@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062952-F601-CrimQuestionOneFourParts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which integer partitions with exactly four parts are losing positions in CRIM (Column-Row Impartial Merge)? The classification to establish is that $[a,b,c,d]$ is losing if and only if $a$ is even and at least one of the following holds.\n\n1. $d\\ge 2$, and at least one of $b$ and $c$ is even.\n2. $d=c=1$, and $b$ is even or $b=1$.\n3. $d=1$, $c\\ge 2$, and $b$ is odd.\n4. $d=1$, $c=2$, and either $b\\ge 3$ or $a=2$.",
+          "title": "Losing four-part positions in CRIM (Question 1)",
+          "value": "The four cases give an explicit test for a losing position from its four row lengths, with no bound on the size of the partition."
+        },
+        "zh": {
+          "statement": "在 CRIM（列行无偏合并）游戏中，哪些恰有四项的整数分拆是必败局面？要证明的分类是，分拆 $[a,b,c,d]$ 必败当且仅当 $a$ 为偶数，且以下至少一项成立。\n\n1. $d\\ge 2$，且 $b,c$ 中至少有一个为偶数。\n2. $d=c=1$，且 $b$ 为偶数或 $b=1$。\n3. $d=1$，$c\\ge 2$，且 $b$ 为奇数。\n4. $d=1$，$c=2$，且 $b\\ge 3$ 或 $a=2$。",
+          "title": "CRIM 中恰有四项的必败分拆（问题 1）",
+          "value": "四条判据只用分拆的四个行长即可判定必败，适用于任意大小的四项分拆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ina Bašić",
+          "Eric Gottlieb",
+          "Matjaž Krnc"
+        ],
+        "locator": "§5, Question 1, printed and PDF p. 17, “Which partitions consisting of four parts are losing?”",
+        "path": "README.md",
+        "prior_credit": "Bašić, Gottlieb and Krnc pose Question 1 in the fixed preprint. TrureTuring supplies the four-case answer and proves it in D5.S3.Combinatorics.Games.CrimFourPartClassification.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "9f0db38f39dcdbfdac2a069cf17693f597ee91ec",
+        "sha256": "188c5cd9d907b349f52e985b2d6984e3bbc9fe989dd0c5e4dc6a9d94dde031fc"
+      },
+      "state": "preparing",
+      "target_digest": "2346d67b62fd15fccc2b7b6efefbb08222225ba76c54c47a460eb6f2984b5867"
+    }
+  }
 }
