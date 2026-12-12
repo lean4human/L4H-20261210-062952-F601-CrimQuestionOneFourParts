@@ -30,11 +30,11 @@
           "Eric Gottlieb",
           "Matjaž Krnc"
         ],
-        "locator": "§5, Question 1, printed and PDF p. 17, “Which partitions consisting of four parts are losing?”",
+        "locator": "Question 1 in Section Five, Future Work, on page 17 in both the printed paper and the PDF. The authors ask, “Which partitions consisting of four parts are losing?”",
         "path": "README.md",
-        "prior_credit": "Bašić, Gottlieb and Krnc pose Question 1 in the fixed preprint. TrureTuring supplies the four-case answer and proves it in D5.S3.Combinatorics.Games.CrimFourPartClassification.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
-        "revision": "9f0db38f39dcdbfdac2a069cf17693f597ee91ec",
-        "sha256": "188c5cd9d907b349f52e985b2d6984e3bbc9fe989dd0c5e4dc6a9d94dde031fc"
+        "prior_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc posed the classification question in the fixed preprint. Trureturing supplied the four-case criterion and its Lean proof in both directions for every nonincreasing quadruple of positive integers.",
+        "revision": "a0385e31dd3c741cae98677824b8573e829f749b",
+        "sha256": "29d669bf381cc3fca77d5ea18dc8230b84d2e8297053de22aced85fd0aa98ee3"
       },
       "state": "preparing",
       "target_digest": "2346d67b62fd15fccc2b7b6efefbb08222225ba76c54c47a460eb6f2984b5867"
