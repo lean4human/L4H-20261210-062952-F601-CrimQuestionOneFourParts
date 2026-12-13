@@ -1,0 +1,161 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The row lengths are positive integers satisfying $a\\ge b\\ge c\\ge d\\ge 1$ with no upper bound.",
+      "id": "positive-nonincreasing-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a b c d : ℕ, 1 ≤ d → d ≤ c → c ≤ b → b ≤ a →\n    (crimFourPartGrundy [a, b, c, d] = 0 ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move deletes any one row or any one column of the Young diagram and closes the gap to obtain another partition.",
+      "id": "row-deletion",
+      "lean_fragment": "/-- Remove any positive row, preserving the order of all remaining rows. -/\nprivate def crimFourPartRowMoves (p : crimFourPartPosition) : List crimFourPartPosition :=\n  List.rec [] (fun n tail rest => (if n = 0 then [] else [tail]) ++ rest.map (n :: ·)) p\n\n/-- Number of cells in column j, with columns numbered from zero. -/\nprivate def crimFourPartHeight (p : crimFourPartPosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimFourPartConjugate (p : crimFourPartPosition) : crimFourPartPosition :=\n  ((List.range p.sum).map (crimFourPartHeight p)).filter (· != 0)\n\n/-- Row deletion and column deletion by conjugating before and after a row deletion. -/\nprivate def crimFourPartMoves (p : crimFourPartPosition) : List crimFourPartPosition :=\n  crimFourPartRowMoves p ++ (crimFourPartRowMoves (crimFourPartConjugate p)).map crimFourPartConjugate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move deletes any one row or any one column of the Young diagram and closes the gap to obtain another partition. Column deletion is row deletion in the conjugate partition followed by conjugation.",
+      "id": "column-deletion",
+      "lean_fragment": "/-- Number of cells in column j, with columns numbered from zero. -/\nprivate def crimFourPartHeight (p : crimFourPartPosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimFourPartConjugate (p : crimFourPartPosition) : crimFourPartPosition :=\n  ((List.range p.sum).map (crimFourPartHeight p)).filter (· != 0)\n\n/-- Row deletion and column deletion by conjugating before and after a row deletion. -/\nprivate def crimFourPartMoves (p : crimFourPartPosition) : List crimFourPartPosition :=\n  crimFourPartRowMoves p ++ (crimFourPartRowMoves (crimFourPartConjugate p)).map crimFourPartConjugate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under normal play the player who has no legal move loses. Equivalently, a position is losing when its Sprague–Grundy value is $0$.",
+      "id": "normal-play",
+      "lean_fragment": "private def crimFourPartMoveDecreases (p q : crimFourPartPosition) (h : q ∈ crimFourPartMoves p) : q.sum < p.sum := by\n  simp only [crimFourPartMoves, List.mem_append, List.mem_map] at h\n  rcases h with h | ⟨s, hs, rfl⟩\n  · exact crimFourPartRowDecreases p q h\n  · simpa [crimFourPartConjugateSum] using crimFourPartRowDecreases (crimFourPartConjugate p) s hs\n\nprivate def crimFourPartMissingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- Least natural number absent from a finite set, using Mathlib finite minima. -/\nprivate def crimFourPartMex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (crimFourPartMissingNonempty s)\n\n/-- Sprague–Grundy evaluation by well-founded recursion on the total cell count. -/\nprivate def crimFourPartGrundy : crimFourPartPosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimFourPartMex ((crimFourPartMoves p).attach.map\n      (fun q => rec q.val (crimFourPartMoveDecreases p q.val q.property))).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Which integer partitions with exactly four parts are losing positions in CRIM (Column-Row Impartial Merge)? The classification to establish is that $[a,b,c,d]$ is losing if and only if $a$ is even and at least one of the following holds.",
+      "id": "classification-en",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a b c d : ℕ, 1 ≤ d → d ≤ c → c ≤ b → b ≤ a →\n    (crimFourPartGrundy [a, b, c, d] = 0 ↔\n      a % 2 = 0 ∧\n        ((2 ≤ d ∧ ¬ (b % 2 = 1 ∧ c % 2 = 1)) ∨\n         (d = 1 ∧ c = 1 ∧ (b % 2 = 0 ∨ b = 1)) ∨\n         (d = 1 ∧ 2 ≤ c ∧ b % 2 = 1) ∨\n         (d = 1 ∧ c = 2 ∧ (3 ≤ b ∨ a = 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在 CRIM（列行无偏合并）游戏中，哪些恰有四项的整数分拆是必败局面？要证明的分类是，分拆 $[a,b,c,d]$ 必败当且仅当 $a$ 为偶数，且以下至少一项成立。",
+      "id": "classification-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a b c d : ℕ, 1 ≤ d → d ≤ c → c ≤ b → b ≤ a →\n    (crimFourPartGrundy [a, b, c, d] = 0 ↔\n      a % 2 = 0 ∧\n        ((2 ≤ d ∧ ¬ (b % 2 = 1 ∧ c % 2 = 1)) ∨\n         (d = 1 ∧ c = 1 ∧ (b % 2 = 0 ∨ b = 1)) ∨\n         (d = 1 ∧ 2 ≤ c ∧ b % 2 = 1) ∨\n         (d = 1 ∧ c = 2 ∧ (3 ≤ b ∨ a = 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $d\\ge 2$, and at least one of $b$ and $c$ is even.",
+      "id": "last-part-at-least-two-en",
+      "lean_fragment": "        ((2 ≤ d ∧ ¬ (b % 2 = 1 ∧ c % 2 = 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $d\\ge 2$，且 $b,c$ 中至少有一个为偶数。",
+      "id": "last-part-at-least-two-zh",
+      "lean_fragment": "        ((2 ≤ d ∧ ¬ (b % 2 = 1 ∧ c % 2 = 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $d=c=1$, and $b$ is even or $b=1$.",
+      "id": "last-two-parts-one-en",
+      "lean_fragment": "         (d = 1 ∧ c = 1 ∧ (b % 2 = 0 ∨ b = 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $d=c=1$，且 $b$ 为偶数或 $b=1$。",
+      "id": "last-two-parts-one-zh",
+      "lean_fragment": "         (d = 1 ∧ c = 1 ∧ (b % 2 = 0 ∨ b = 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. $d=1$, $c\\ge 2$, and $b$ is odd.",
+      "id": "last-part-one-second-part-odd-en",
+      "lean_fragment": "         (d = 1 ∧ 2 ≤ c ∧ b % 2 = 1) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. $d=1$，$c\\ge 2$，且 $b$ 为奇数。",
+      "id": "last-part-one-second-part-odd-zh",
+      "lean_fragment": "         (d = 1 ∧ 2 ≤ c ∧ b % 2 = 1) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. $d=1$, $c=2$, and either $b\\ge 3$ or $a=2$.",
+      "id": "last-part-one-third-part-two-en",
+      "lean_fragment": "         (d = 1 ∧ c = 2 ∧ (3 ≤ b ∨ a = 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. $d=1$，$c=2$，且 $b\\ge 3$ 或 $a=2$。",
+      "id": "last-part-one-third-part-two-zh",
+      "lean_fragment": "         (d = 1 ∧ c = 2 ∧ (3 ≤ b ∨ a = 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ina Bašić, Eric Gottlieb and Matjaž Krnc, CRIM: A Natural Game on Integer Partitions, arXiv:2606.16828v1 (15 June 2026). DOI 10.48550/arXiv.2606.16828. Question 1 in Section Five, Future Work, on page 17 in both the printed paper and the PDF. The authors ask, “Which partitions consisting of four parts are losing?” Trureturing supplied the four-case criterion stated here and proved its necessity and sufficiency in Lean for every nonincreasing quadruple of positive integers.",
+      "id": "question-attribution",
+      "lean_fragment": "/-- Bašić, Gottlieb and Krnc, arXiv:2606.16828v1, Question 1 (p. 17). -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b c d : ℕ, 1 ≤ d → d ≤ c → c ≤ b → b ≤ a →\n    (crimFourPartGrundy [a, b, c, d] = 0 ↔\n      a % 2 = 0 ∧\n        ((2 ≤ d ∧ ¬ (b % 2 = 1 ∧ c % 2 = 1)) ∨\n         (d = 1 ∧ c = 1 ∧ (b % 2 = 0 ∨ b = 1)) ∨\n         (d = 1 ∧ 2 ≤ c ∧ b % 2 = 1) ∨\n         (d = 1 ∧ c = 2 ∧ (3 ≤ b ∨ a = 2))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0385e31dd3c741cae98677824b8573e829f749b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the complete classification as a necessary and sufficient condition for every nonincreasing quadruple of positive parts. It evaluates normal-play CRIM using arbitrary single-row and single-column deletions.",
+      "credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc posed Question 1 in Section 5, Future Work, on page 17 of arXiv:2606.16828v1. Trureturing supplied the four-case criterion and its Lean proof for the original game.",
+      "motivation": "The paper extends its classification for three-part partitions by asking which four-part CRIM positions are losing. The criterion decides the outcome from the four row lengths for partitions of any size.",
+      "statement": "Which integer partitions with exactly four parts are losing positions in CRIM (Column-Row Impartial Merge)? The classification to establish is that $[a,b,c,d]$ is losing if and only if $a$ is even and at least one of the following holds.\n\n1. $d\\ge 2$, and at least one of $b$ and $c$ is even.\n2. $d=c=1$, and $b$ is even or $b=1$.\n3. $d=1$, $c\\ge 2$, and $b$ is odd.\n4. $d=1$, $c=2$, and either $b\\ge 3$ or $a=2$.",
+      "title": "Losing four-part positions in CRIM (Question 1)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 以充要条件表达完整分类，涵盖每个非递增正整数四元组。求值沿用正常玩法，每步可删任一行或任一列。",
+      "credit": "Ina Bašić、Eric Gottlieb 与 Matjaž Krnc 在 arXiv:2606.16828v1 第 17 页第五节“未来工作”提出问题 1。Trureturing 给出原游戏的四分支判据及 Lean 证明。",
+      "motivation": "论文给出三部件分拆的必败分类后，进一步问哪些四部件分拆必败。这个判据只需查看四个行长，适用于任意大小的四部件分拆。",
+      "statement": "在 CRIM（列行无偏合并）游戏中，哪些恰有四项的整数分拆是必败局面？要证明的分类是，分拆 $[a,b,c,d]$ 必败当且仅当 $a$ 为偶数，且以下至少一项成立。\n\n1. $d\\ge 2$，且 $b,c$ 中至少有一个为偶数。\n2. $d=c=1$，且 $b$ 为偶数或 $b=1$。\n3. $d=1$，$c\\ge 2$，且 $b$ 为奇数。\n4. $d=1$，$c=2$，且 $b\\ge 3$ 或 $a=2$。",
+      "title": "CRIM 中恰有四项的必败分拆（问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062952-F601-CrimQuestionOneFourParts",
+  "review_scope": {
+    "boundary_cases": "覆盖最小四元组 [1,1,1,1]、等长行、d=1 与 d=2、b=1 例外、c=2 例外和分支重叠。删列只选择实际存在的列，空分拆无着，正常玩法下值为零。",
+    "correspondence": {
+      "conclusion": "必败当且仅当 a 偶且四种明列条件之一成立。四支分别覆盖 d≥2 时的 b、c 奇偶情形，d=c=1 时 b 偶或 b=1，d=1 且 c≥2 时 b 奇，以及 d=1、c=2 时 b≥3 或 a=2。",
+      "correspondence": "冻结 README 的中英题面和 Target.lean 明列同一充要判据。管理详情 revision 5 的英文题面、假设和来源以及中文题面、来源逐字出现在冻结 README。中文题名和假设取同版管理详情。formula-render-0899.json 的 KaTeX 0.19.1 记录与解码公式按序一致，英文题面 15 项、中文题面 14 项且两种语言的假设各 2 项，均为行内公式且无警告。",
+      "definitions": "§2.1 第 4 页定义非递增的正部件和共轭。§3 第 8 页定义任删一行或一列。§2.3 第 6 页定义正常玩法及 P 位，冻结目标以 Grundy 值为零表达必败。",
+      "hypotheses": "任取 a,b,c,d∈ℕ，覆盖全部恰有四个部件的分拆。1 ≤ d、d ≤ c、c ≤ b、b ≤ a。传递性保证四个部件都为正，等长部件容许，各项无上界。 四部件限制约束初始局面，后继沿原游戏。",
+      "reviewer": "site-review-fhAkCMwBMBQLzdE5gDzTMpUAXvgnrnJInwlx6mdfAjc",
+      "scope": "涵盖所有恰有四个正部件的分拆并决定 P/N 状态。固定论文提出分类问题，后续上游补足具体判据，未附加总格数上限或特殊分拆族的限制。",
+      "source_statement": "Ina Bašić、Eric Gottlieb 与 Matjaž Krnc，CRIM: A Natural Game on Integer Partitions，arXiv:2606.16828v1，§5 Future Work，印刷第 17 页与 PDF 第 17 页，Question 1 “Which partitions consisting of four parts are losing?” https://arxiv.org/pdf/2606.16828v1#page=17"
+    },
+    "dependencies": "原问与题源角色取 revision 5 的冻结原稿和管理详情。Target.lean 从 Mathlib 构造行列后继、总格数下降与有限 mex。Trureturing 固定文件的 claim 用上游 grundy，候选 Solution.lean 的适配另有待核缺口。",
+    "domains": "a,b,c,d 为自然数，a≥b≥c≥d≥1。行列删除的递归求值涵盖所有可达分拆，包括空分拆。",
+    "nonvacuity": "四支分别可由 [2,2,2,2]、[2,1,1,1]、[4,3,3,1]、[2,2,2,1] 实现。[4,2,2,1] 是 a 偶且四支皆不成立的例子。",
+    "preparer": "site-publication-a0385e31dd3c741cae98677824b8573e829f749b",
+    "reviewer": "site-review-fhAkCMwBMBQLzdE5gDzTMpUAXvgnrnJInwlx6mdfAjc",
+    "source_sha256": "29d669bf381cc3fca77d5ea18dc8230b84d2e8297053de22aced85fd0aa98ee3",
+    "target_digest": "2346d67b62fd15fccc2b7b6efefbb08222225ba76c54c47a460eb6f2984b5867"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ina Bašić",
+      "Eric Gottlieb",
+      "Matjaž Krnc"
+    ],
+    "locator": "Question 1 in Section Five, Future Work, on page 17 in both the printed paper and the PDF. The authors ask, “Which partitions consisting of four parts are losing?”",
+    "path": "README.md",
+    "prior_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc posed the classification question in the fixed preprint. Trureturing supplied the four-case criterion and its Lean proof in both directions for every nonincreasing quadruple of positive integers.",
+    "revision": "a0385e31dd3c741cae98677824b8573e829f749b",
+    "sha256": "29d669bf381cc3fca77d5ea18dc8230b84d2e8297053de22aced85fd0aa98ee3"
+  },
+  "source_digest": "29d669bf381cc3fca77d5ea18dc8230b84d2e8297053de22aced85fd0aa98ee3",
+  "sources": {
+    "README.md": {
+      "sha256": "29d669bf381cc3fca77d5ea18dc8230b84d2e8297053de22aced85fd0aa98ee3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- CRIM evaluator adapted from TrureTuring, Apache-2.0.\n-- D5/S0/Certificates/Games/CrimGrundyRefutation.lean at 1161e97e2525bf5f234321685d4420c8c52f30a4, lines 46–158.\n\n/-- Row lengths. -/\nprivate abbrev crimFourPartPosition := List ℕ\n\n/-- Remove any positive row, preserving the order of all remaining rows. -/\nprivate def crimFourPartRowMoves (p : crimFourPartPosition) : List crimFourPartPosition :=\n  List.rec [] (fun n tail rest => (if n = 0 then [] else [tail]) ++ rest.map (n :: ·)) p\n\n/-- Number of cells in column j, with columns numbered from zero. -/\nprivate def crimFourPartHeight (p : crimFourPartPosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimFourPartConjugate (p : crimFourPartPosition) : crimFourPartPosition :=\n  ((List.range p.sum).map (crimFourPartHeight p)).filter (· != 0)\n\n/-- Row deletion and column deletion by conjugating before and after a row deletion. -/\nprivate def crimFourPartMoves (p : crimFourPartPosition) : List crimFourPartPosition :=\n  crimFourPartRowMoves p ++ (crimFourPartRowMoves (crimFourPartConjugate p)).map crimFourPartConjugate\n\nprivate def crimFourPartRowDecreases (p q : crimFourPartPosition) (h : q ∈ crimFourPartRowMoves p) : q.sum < p.sum := by\n  induction p generalizing q with\n  | nil => simp [crimFourPartRowMoves] at h\n  | cons n p ih =>\n    simp only [crimFourPartRowMoves, List.mem_append, List.mem_map] at h\n    rcases h with h | ⟨s, hs, rfl⟩\n    · split_ifs at h with hn\n      · simp at h\n      · simp only [List.mem_singleton] at h\n        subst q\n        simp only [List.sum_cons]\n        omega\n    · simpa using Nat.add_lt_add_left (ih s hs) n\n\nprivate def crimFourPartSumIndicator (w n : ℕ) (h : n ≤ w) :\n    ((List.range w).map (fun j => if j < n then 1 else 0)).sum = n := by\n  induction w with\n  | zero =>\n    have : n = 0 := by omega\n    subst n\n    simp\n  | succ w ih =>\n    rw [List.range_succ, List.map_append, List.sum_append]\n    simp only [List.map_singleton, List.sum_singleton]\n    by_cases hn : n ≤ w\n    · rw [ih hn, if_neg (by omega)]\n      omega\n    · have : n = w + 1 := by omega\n      subst n\n      have he : ((List.range w).map (fun j => if j < w + 1 then 1 else 0)) =\n          (List.range w).map (fun _ => 1) := by\n        apply List.map_congr_left\n        intro j hj\n        simp only [List.mem_range] at hj\n        simp [show j < w + 1 by omega]\n      rw [he]\n      simp\n\nprivate def crimFourPartSumHeights (p : crimFourPartPosition) (w : ℕ) (h : ∀ n ∈ p, n ≤ w) :\n    ((List.range w).map (crimFourPartHeight p)).sum = p.sum := by\n  induction p with\n  | nil => simp [crimFourPartHeight]\n  | cons n p ih =>\n    change ((List.range w).map (fun j => (if j < n then 1 else 0) + crimFourPartHeight p j)).sum =\n      n + p.sum\n    rw [List.sum_map_add, crimFourPartSumIndicator w n (h n (by simp)),\n      ih (fun x hx => h x (by simp [hx]))]\n\nprivate def crimFourPartSumNonzero (p : crimFourPartPosition) : (p.filter (· != 0)).sum = p.sum := by\n  induction p with\n  | nil => rfl\n  | cons n p ih =>\n    by_cases hn : n = 0 <;> simp [hn, ih]\n\nprivate def crimFourPartConjugateSum (p : crimFourPartPosition) : (crimFourPartConjugate p).sum = p.sum := by\n  rw [crimFourPartConjugate, crimFourPartSumNonzero]\n  exact crimFourPartSumHeights p p.sum (fun n hn => List.single_le_sum (fun x _ => Nat.zero_le x) n hn)\n\nprivate def crimFourPartMoveDecreases (p q : crimFourPartPosition) (h : q ∈ crimFourPartMoves p) : q.sum < p.sum := by\n  simp only [crimFourPartMoves, List.mem_append, List.mem_map] at h\n  rcases h with h | ⟨s, hs, rfl⟩\n  · exact crimFourPartRowDecreases p q h\n  · simpa [crimFourPartConjugateSum] using crimFourPartRowDecreases (crimFourPartConjugate p) s hs\n\nprivate def crimFourPartMissingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- Least natural number absent from a finite set, using Mathlib finite minima. -/\nprivate def crimFourPartMex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (crimFourPartMissingNonempty s)\n\n/-- Sprague–Grundy evaluation by well-founded recursion on the total cell count. -/\nprivate def crimFourPartGrundy : crimFourPartPosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimFourPartMex ((crimFourPartMoves p).attach.map\n      (fun q => rec q.val (crimFourPartMoveDecreases p q.val q.property))).toFinset\n\n/-- Bašić, Gottlieb and Krnc, arXiv:2606.16828v1, Question 1 (p. 17). -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b c d : ℕ, 1 ≤ d → d ≤ c → c ≤ b → b ≤ a →\n    (crimFourPartGrundy [a, b, c, d] = 0 ↔\n      a % 2 = 0 ∧\n        ((2 ≤ d ∧ ¬ (b % 2 = 1 ∧ c % 2 = 1)) ∨\n         (d = 1 ∧ c = 1 ∧ (b % 2 = 0 ∨ b = 1)) ∨\n         (d = 1 ∧ 2 ≤ c ∧ b % 2 = 1) ∨\n         (d = 1 ∧ c = 2 ∧ (3 ≤ b ∨ a = 2))))\n",
+    "state": "preparing",
+    "target_digest": "2346d67b62fd15fccc2b7b6efefbb08222225ba76c54c47a460eb6f2984b5867"
+  },
+  "target_id": "proposition"
+}
