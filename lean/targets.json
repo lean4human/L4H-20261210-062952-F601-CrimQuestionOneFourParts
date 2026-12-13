@@ -24,6 +24,30 @@
           "value": "四条判据只用分拆的四个行长即可判定必败，适用于任意大小的四项分拆。"
         }
       },
+      "review": {
+        "boundary_cases": "覆盖最小四元组 [1,1,1,1]、等长行、d=1 与 d=2、b=1 例外、c=2 例外和分支重叠。删列只选择实际存在的列，空分拆无着，正常玩法下值为零。",
+        "correspondence": {
+          "conclusion": "必败当且仅当 a 偶且四种明列条件之一成立。四支分别覆盖 d≥2 时的 b、c 奇偶情形，d=c=1 时 b 偶或 b=1，d=1 且 c≥2 时 b 奇，以及 d=1、c=2 时 b≥3 或 a=2。",
+          "correspondence": "冻结 README 的中英题面和 Target.lean 明列同一充要判据。管理详情 revision 5 的英文题面、假设和来源以及中文题面、来源逐字出现在冻结 README。中文题名和假设取同版管理详情。formula-render-0899.json 的 KaTeX 0.19.1 记录与解码公式按序一致，英文题面 15 项、中文题面 14 项且两种语言的假设各 2 项，均为行内公式且无警告。",
+          "definitions": "§2.1 第 4 页定义非递增的正部件和共轭。§3 第 8 页定义任删一行或一列。§2.3 第 6 页定义正常玩法及 P 位，冻结目标以 Grundy 值为零表达必败。",
+          "hypotheses": "任取 a,b,c,d∈ℕ，覆盖全部恰有四个部件的分拆。1 ≤ d、d ≤ c、c ≤ b、b ≤ a。传递性保证四个部件都为正，等长部件容许，各项无上界。 四部件限制约束初始局面，后继沿原游戏。",
+          "reviewer": "site-review-fhAkCMwBMBQLzdE5gDzTMpUAXvgnrnJInwlx6mdfAjc",
+          "scope": "涵盖所有恰有四个正部件的分拆并决定 P/N 状态。固定论文提出分类问题，后续上游补足具体判据，未附加总格数上限或特殊分拆族的限制。",
+          "source_statement": "Ina Bašić、Eric Gottlieb 与 Matjaž Krnc，CRIM: A Natural Game on Integer Partitions，arXiv:2606.16828v1，§5 Future Work，印刷第 17 页与 PDF 第 17 页，Question 1 “Which partitions consisting of four parts are losing?” https://arxiv.org/pdf/2606.16828v1#page=17"
+        },
+        "dependencies": "原问与题源角色取 revision 5 的冻结原稿和管理详情。Target.lean 从 Mathlib 构造行列后继、总格数下降与有限 mex。Trureturing 固定文件的 claim 用上游 grundy，候选 Solution.lean 的适配另有待核缺口。",
+        "domains": "a,b,c,d 为自然数，a≥b≥c≥d≥1。行列删除的递归求值涵盖所有可达分拆，包括空分拆。",
+        "evidence": {
+          "audit_sha256": "f251cb7b5249a035efd66400883a5f4d201ec0370f90f272c9de1d53e76b4c92",
+          "owner_pull_request": 1,
+          "proposal_sha256": "711762b93ba7dfa8179241b8a6c9918caa2ad101deae455ae9595a0193b76f2b"
+        },
+        "nonvacuity": "四支分别可由 [2,2,2,2]、[2,1,1,1]、[4,3,3,1]、[2,2,2,1] 实现。[4,2,2,1] 是 a 偶且四支皆不成立的例子。",
+        "preparer": "site-publication-a0385e31dd3c741cae98677824b8573e829f749b",
+        "reviewer": "site-review-fhAkCMwBMBQLzdE5gDzTMpUAXvgnrnJInwlx6mdfAjc",
+        "source_sha256": "29d669bf381cc3fca77d5ea18dc8230b84d2e8297053de22aced85fd0aa98ee3",
+        "target_digest": "2346d67b62fd15fccc2b7b6efefbb08222225ba76c54c47a460eb6f2984b5867"
+      },
       "source": {
         "authors": [
           "Ina Bašić",
@@ -36,7 +60,7 @@
         "revision": "a0385e31dd3c741cae98677824b8573e829f749b",
         "sha256": "29d669bf381cc3fca77d5ea18dc8230b84d2e8297053de22aced85fd0aa98ee3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2346d67b62fd15fccc2b7b6efefbb08222225ba76c54c47a460eb6f2984b5867"
     }
   }
